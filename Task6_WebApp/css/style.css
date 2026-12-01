@@ -1,0 +1,59 @@
+
+/* Authentication Pages */
+
+.auth-container {
+    width: 400px;
+    max-width: 90%;
+    margin: 60px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.auth-container p {
+    text-align: center;
+    color: #555;
+}
+
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-container label {
+    font-weight: bold;
+}
+
+.auth-container input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.auth-container button {
+    padding: 12px;
+    background: #2457a7;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.auth-container button:hover {
+    background: #183e7a;
+}
+
+.success-message {
+    color: green !important;
+}
+
+.error-message {
+    color: red !important;
+}
