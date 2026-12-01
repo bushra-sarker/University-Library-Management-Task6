@@ -1,6 +1,7 @@
 -- a. Show member name, membership type, and phone number for all library members. 
 SELECT Full_Name AS Member_Name, Membership_Type, Phone_Number
 FROM Member;
+
 -- b. Display book title, ISBN, and category for all books.
 SELECT Title AS Book_Title, ISBN, Category
 FROM Book; 
@@ -20,13 +21,24 @@ JOIN Book B ON BR.Book_ID = B.Book_ID;
 SELECT Book_ID, Title, Publication_Year
 FROM Book
 WHERE Publication_Year > (SELECT AVG(Publication_Year) FROM Book); 
-– - f. Display the total number of books published by each publisher.
-SELECT P.Publisher_ID, P.Publisher_Name, COUNT(B.Book_ID) AS Total_Books FROM Publisher P LEFT JOIN Book B ON P.Publisher_ID = B.Publisher_ID GROUP BY P.Publisher_ID, P.Publisher_Name; 
+
+-- f. Display the total number of books published by each publisher.
+SELECT P.Publisher_ID, P.Publisher_Name, COUNT(B.Book_ID) AS Total_Books 
+FROM Publisher P 
+LEFT JOIN Book B ON P.Publisher_ID = B.Publisher_ID 
+GROUP BY P.Publisher_ID, P.Publisher_Name; 
 
 -- g. Find publishers where the average publication year of books is greater than 2018. 
-SELECT P.Publisher_ID, P.Publisher_Name, AVG(B.Publication_Year) AS Avg_Publication_Year FROM Publisher P JOIN Book B ON P.Publisher_ID = B.Publisher_ID GROUP BY P.Publisher_ID, P.Publisher_Name HAVING AVG(B.Publication_Year) > 2018; 
+SELECT P.Publisher_ID, P.Publisher_Name, AVG(B.Publication_Year) AS Avg_Publication_Year 
+FROM Publisher P 
+JOIN Book B ON P.Publisher_ID = B.Publisher_ID 
+GROUP BY P.Publisher_ID, P.Publisher_Name 
+HAVING AVG(B.Publication_Year) > 2018; 
 
--- h. Show reservation ID, book title, reservation date, and reservation status for all reservations. SELECT R.Reservation_ID, B.Title AS Book_Title, R.Reservation_Date, R.Reservation_Status FROM Reservation R JOIN Book B ON R.Book_ID = B.Book_ID; 
+-- h. Show reservation ID, book title, reservation date, and reservation status for all reservations. 
+SELECT R.Reservation_ID, B.Title AS Book_Title, R.Reservation_Date, R.Reservation_Status 
+FROM Reservation R 
+JOIN Book B ON R.Book_ID = B.Book_ID; 
 
 -- i. Display member name and due date for all books that have not yet been returned. 
 SELECT M.Full_Name AS Member_Name, BR.Due_Date

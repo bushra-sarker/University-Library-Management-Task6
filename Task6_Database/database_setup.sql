@@ -240,9 +240,9 @@ VALUES
 -- TRIGGERS
 -- ============================================================
 
+-- A. Prevent borrowing when the book is not marked Available.
 DELIMITER $$
 
--- A. Prevent borrowing when the book is not marked Available.
 CREATE TRIGGER trg_check_book_availability
 BEFORE INSERT ON Borrowing
 FOR EACH ROW
@@ -259,6 +259,8 @@ BEGIN
             SET MESSAGE_TEXT = 'Borrowing denied: the book is not available.';
     END IF;
 END$$
+
+DELIMITER ;
 
 -- b. Recalculate the fine amount before updating a fine record.
 
@@ -293,6 +295,7 @@ DELIMITER ;
 
 -- D. Preserve deleted reservation details in Reservation_Log.
 DELIMITER $$
+
 CREATE TRIGGER trg_reservation_delete_log
 AFTER DELETE ON Reservation
 FOR EACH ROW
