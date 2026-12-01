@@ -2,7 +2,7 @@
 -- UNIVERSITY LIBRARY MANAGEMENT DATABASE SYSTEM
 -- ============================================================
 
-CREATE DATABASE IF NOT EXISTS University_Library
+CREATE DATABASE IF NOT EXISTS University_Library;
 USE University_Library;
 
 -- ============================================================
@@ -204,8 +204,8 @@ INSERT INTO Borrowing (Issue_Date, Due_Date, Return_Date, Member_ID, Book_ID) VA
 ('2026-09-10','2026-09-24','2026-10-04',3,3),
 ('2026-09-15','2026-09-29','2026-10-02',4,4),
 ('2026-10-01','2026-10-15',NULL,5,5),
-('2026-10-05','2026-10-19','2026-10-21',6,6),
-('2026-10-10','2026-10-24',NULL,7,7),
+('2026-10-05','2026-10-19','2026-10-21',6,1),
+('2026-10-10','2026-10-24',NULL,7,4),
 ('2026-10-20','2026-11-03',NULL,1,2);
 
 
@@ -287,7 +287,7 @@ DELIMITER ;
 
 
 -- D. Preserve deleted reservation details in Reservation_Log.
-DELI
+DELIMITER $$
 CREATE TRIGGER trg_reservation_delete_log
 AFTER DELETE ON Reservation
 FOR EACH ROW
