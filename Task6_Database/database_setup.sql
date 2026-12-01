@@ -212,14 +212,17 @@ VALUES
 
 
 --Fine
-INSERT INTO Fine (Borrowing_ID, Fine_Amount, Payment_Date, Payment_Status, Overdue_Days, Daily_Fine_Rate) VALUES
-(2,70.00,'2026-09-25','Paid',7,10.00),
-(3,100.00,'2026-10-05','Paid',10,10.00),
-(4,30.00,NULL,'Unpaid',3,10.00),
-(5,210.00,NULL,'Unpaid',21,10.00),
-(6,20.00,'2026-10-22','Paid',2,10.00),
-(7,120.00,NULL,'Unpaid',12,10.00),
-(8,20.00,NULL,'Unpaid',2,10.00);
+INSERT INTO Fine
+(Fine_ID, Borrowing_ID, Fine_Amount, Payment_Date,
+ Payment_Status, Overdue_Days, Daily_Fine_Rate)
+VALUES
+(1, 2, 70.00, '2026-09-25', 'Paid', 7, 10.00),
+(2, 3, 100.00, '2026-10-05', 'Paid', 10, 10.00),
+(3, 4, 30.00, NULL, 'Unpaid', 3, 10.00),
+(4, 5, 210.00, NULL, 'Unpaid', 21, 10.00),
+(5, 6, 20.00, '2026-10-22', 'Paid', 2, 10.00),
+(6, 7, 120.00, NULL, 'Unpaid', 12, 10.00),
+(7, 8, 20.00, NULL, 'Unpaid', 2, 10.00);
 
 
 -- Reservations
