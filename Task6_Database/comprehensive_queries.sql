@@ -41,5 +41,5 @@ LEFT JOIN Borrowing BR
 ON M.Member_ID = BR.Member_ID
 LEFT JOIN Fine F 
 ON BR.Borrowing_ID = F.Borrowing_ID
-AND F.Payment_Status = ‘Paid’
+AND F.Payment_Status = 'Paid'
 GROUP BY M.Member_ID, M.Full_Name;
