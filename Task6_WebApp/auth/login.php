@@ -18,34 +18,48 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     } else {
 
-        // Find user by username or email
-        $query = "SELECT * FROM Users
-                  WHERE Username = :username
-                  OR Email = :email";
+        try {
 
-        $stmt = $pdo->prepare($query);
+            // Find user by username or email
+            $query = "SELECT * FROM Users
+                      WHERE Username = ?
+                      OR Email = ?";
 
-        $stmt->execute([
-            ":username" => $identifier,
-            ":email" => $identifier
-        ]);
+            $stmt = $conn->prepare($query);
 
-        $user = $stmt->fetch();
+            $stmt->bind_param("ss", $identifier, $identifier);
 
-        // Verify password
-        if ($user && password_verify($password, $user["Password"])) {
+            $stmt->execute();
 
-            // Store basic session information
-            session_regenerate_id(true);
-            $_SESSION["user_id"] = $user["User_ID"];
-            $_SESSION["username"] = $user["Username"];
+            $result = $stmt->get_result();
 
-            header("Location: ../index.php");
-            exit();
+            $user = $result->fetch_assoc();
 
-        } else {
+            // Verify password
+            if ($user && password_verify($password, $user["Password"])) {
 
-            $error = "Invalid username/email or password.";
+                // Store basic session information
+                session_regenerate_id(true);
+
+                $_SESSION["user_id"] = $user["User_ID"];
+                $_SESSION["username"] = $user["Username"];
+
+                $stmt->close();
+
+                header("Location: ../index.php");
+                exit();
+
+            } else {
+
+                $error = "Invalid username/email or password.";
+
+            }
+
+            $stmt->close();
+
+        } catch (mysqli_sql_exception $e) {
+
+            $error = "Something went wrong. Please try again.";
 
         }
     }

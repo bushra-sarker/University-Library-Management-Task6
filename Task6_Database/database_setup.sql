@@ -50,7 +50,7 @@ CREATE TABLE Author (
 -- ============================================================
 
 CREATE TABLE Book (
-    Book_ID INT PRIMARY KEY,
+    Book_ID INT AUTO_INCREMENT PRIMARY KEY,
     Title VARCHAR(200) NOT NULL,
     ISBN VARCHAR(20) NOT NULL UNIQUE,
     Publication_Year SMALLINT NOT NULL,

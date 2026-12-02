@@ -1,27 +1,22 @@
 
 <?php
-
+// Database connection details
 $host = "localhost";
-$dbname = "University_Library";
 $username = "root";
 $password = "";
+$database = "University_Library";
 
 try {
+    // Enable MySQLi error reporting
+    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-    $pdo = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
-        $username,
-        $password
-    );
+    // Create database connection
+    $conn = new mysqli($host, $username, $password, $database);
 
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    // Set character encoding
+    $conn->set_charset("utf8mb4");
 
-    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-
-} catch (PDOException $e) {
-
+} catch (mysqli_sql_exception $e) {
     die("Database connection failed: " . $e->getMessage());
-
 }
-
 ?>

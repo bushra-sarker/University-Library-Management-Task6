@@ -14,39 +14,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $confirm_password = $_POST["confirm_password"] ?? "";
 
     // 1. Validate required fields
-    if (empty($username) || empty($email) ||
-        empty($password) || empty($confirm_password)) {
-
+    if (
+        empty($username) || empty($email) ||
+        empty($password) || empty($confirm_password)
+    ) {
         $error = "All fields are required.";
-
     }
 
     // 2. Validate username
     elseif (!preg_match("/^[a-zA-Z0-9_]{3,50}$/", $username)) {
-
         $error = "Username must be 3-50 characters and contain only letters, numbers, and underscores.";
-
     }
 
     // 3. Validate email
     elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-
         $error = "Please enter a valid email address.";
-
     }
 
     // 4. Validate password
     elseif (strlen($password) < 8) {
-
         $error = "Password must be at least 8 characters long.";
-
     }
 
     // 5. Confirm password
     elseif ($password !== $confirm_password) {
-
         $error = "Passwords do not match.";
-
     }
 
     else {
@@ -56,17 +48,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             // 6. Check duplicate username or email
             $checkQuery = "SELECT User_ID
                            FROM Users
-                           WHERE Username = :username
-                           OR Email = :email";
+                           WHERE Username = ?
+                           OR Email = ?";
 
-            $checkStmt = $pdo->prepare($checkQuery);
+            $checkStmt = $conn->prepare($checkQuery);
 
-            $checkStmt->execute([
-                ":username" => $username,
-                ":email" => $email
-            ]);
+            $checkStmt->bind_param("ss", $username, $email);
 
-            if ($checkStmt->rowCount() > 0) {
+            $checkStmt->execute();
+
+            $checkResult = $checkStmt->get_result();
+
+            if ($checkResult->num_rows > 0) {
 
                 $error = "Username or email already exists.";
 
@@ -81,25 +74,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 // 8. Insert user into database
                 $insertQuery = "INSERT INTO Users
                                 (Username, Email, Password)
-                                VALUES
-                                (:username, :email, :password)";
+                                VALUES (?, ?, ?)";
 
-                $insertStmt = $pdo->prepare($insertQuery);
+                $insertStmt = $conn->prepare($insertQuery);
 
-                $insertStmt->execute([
-                    ":username" => $username,
-                    ":email" => $email,
-                    ":password" => $hashedPassword
-                ]);
+                $insertStmt->bind_param(
+                    "sss",
+                    $username,
+                    $email,
+                    $hashedPassword
+                );
+
+                $insertStmt->execute();
 
                 // 9. Registration successful
                 $success = "Registration successful! You can now log in.";
 
+                $insertStmt->close();
             }
 
-        } catch (PDOException $e) {
+            $checkStmt->close();
 
-            if ($e->getCode() == "23000") {
+        } catch (mysqli_sql_exception $e) {
+
+            if ($e->getCode() == 1062) {
                 $error = "Username or email already exists.";
             } else {
                 $error = "Something went wrong. Please try again.";
