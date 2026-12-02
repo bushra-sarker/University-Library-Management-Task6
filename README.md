@@ -84,14 +84,6 @@ University-Library-Management-Task6/
 4. Register a new account or log in using an existing account.
 5. Access the Book Management page to perform CRUD operations.
 
-## Security Considerations
-
-- Passwords are securely hashed using PHP's `password_hash()`.
-- Password verification is handled using `password_verify()`.
-- Database queries use MySQLi prepared statements.
-- PHP sessions manage authenticated access.
-- Session IDs are regenerated after successful login.
-- User inputs are validated before database operations.
 
 ## Project Objective
 
