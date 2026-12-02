@@ -172,7 +172,8 @@ VALUES
     (5, 'Alex Volov', 'alex.volov@iub.edu.bd', '01711000005', 'Faculty', '2023-11-12', 'Active'),
     (6, 'Arsh Al-Mansour', 'arsh.almansour@iub.edu.bd', '01711000006', 'Student', '2025-06-01', 'Active'),
     (7, 'Lloyd Frontera', 'lloyd.frontera@iub.edu.bd', '01711000007', 'Student', '2025-07-18', 'Inactive'),
-    (8, 'Eli King', 'eli.king@iub.edu.bd', '01711000008', 'Student', '2026-01-09', 'Suspended');
+    (8, 'Eli King', 'eli.king@iub.edu.bd', '01711000008', 'Student', '2026-01-09', 'Suspended'),
+    (9, 'Md. Khalid Bin Walid', 'khalid@iub.edu.bd', '01711000012', 'Faculty', '2025-01-22', 'Active');
 
 -- Authors
 INSERT INTO Author
