@@ -1,24 +1,721 @@
 
-/* Authentication Pages */
+/* =========================================
+   1. GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+    --primary: #083C57;
+    --primary-hover: #004675;
+    --background: #EAF1F7;
+    --surface: #FFFFFF;
+    --border: #DCE5EC;
+    --text: #243746;
+    --muted: #718096;
+
+    --success: #198754;
+    --warning: #D99A24;
+    --danger: #B54747;
+    --purple: #7453A6;
+
+    --sidebar-width: 215px;
+    --header-height: 78px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   2. APPLICATION LAYOUT
+========================================= */
+
+.app-layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    height: 100vh;
+    margin-left: var(--sidebar-width);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================
+   3. FIXED SIDEBAR
+========================================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: var(--sidebar-width);
+    height: 100vh;
+    min-width: var(--sidebar-width);
+
+    padding: 24px 16px 18px;
+
+    background: var(--primary);
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 10px 25px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.brand-mark {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.14);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sidebar-brand h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.sidebar-brand p {
+    margin: 5px 0 0;
+    color: #C5D7E2;
+    font-size: 11px;
+}
+
+.sidebar-section-label {
+    margin: 28px 12px 12px;
+    color: #AFC4D1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 7px;
+    color: #D8E6EF;
+    font-size: 13px;
+    transition: background 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: var(--primary-hover);
+    color: white;
+}
+
+.nav-icon {
+    width: 19px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 18px;
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #DCEAF2;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.sidebar-user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.sidebar-user-details strong {
+    overflow: hidden;
+    color: white;
+    font-size: 12px;
+    text-overflow: ellipsis;
+}
+
+.sidebar-user-details span {
+    color: #C5D7E2;
+    font-size: 11px;
+}
+
+.logout-link {
+    margin-top: 2px;
+}
+
+
+/* =========================================
+   4. FIXED TOP HEADER
+========================================= */
+
+.top-header {
+    position: fixed;
+    top: 0;
+    left: var(--sidebar-width);
+    right: 0;
+
+    height: var(--header-height);
+    min-height: var(--header-height);
+
+    padding: 15px 32px;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    z-index: 900;
+}
+
+.top-header h2 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.header-subtitle {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.header-user {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 12px;
+}
+
+.header-user-label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.header-user strong {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   5. PAGE CONTENT AND HEADINGS
+========================================= */
+
+.page-content {
+    margin-top: var(--header-height);
+    padding: 30px 32px;
+    height: calc(100vh - var(--header-height));
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex-shrink: 0;
+}
+
+.page-heading h1 {
+    margin: 6px 0 8px;
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.page-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+
+/* =========================================
+   6. DASHBOARD STATISTICS
+========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.stat-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.stat-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    margin: 16px 0 7px;
+    color: var(--primary);
+    font-size: 29px;
+}
+
+.stat-description {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.navy-icon {
+    background: #E6EEF3;
+    color: var(--primary);
+}
+
+.green-icon {
+    background: #E4F4EA;
+    color: var(--success);
+}
+
+.amber-icon {
+    background: #FFF2D8;
+    color: #A66A00;
+}
+
+.purple-icon {
+    background: #EFE8FA;
+    color: var(--purple);
+}
+
+.number-green {
+    color: var(--success) !important;
+}
+
+.number-amber {
+    color: #A66A00 !important;
+}
+
+.number-purple {
+    color: var(--purple) !important;
+}
+
+
+/* =========================================
+   7. CONTENT CARDS
+========================================= */
+
+.content-card {
+    margin-bottom: 22px;
+    padding: 23px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+/* Book Management table card */
+
+.book-table-card {
+    flex: 1;
+    min-height: 0;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-table-card .card-heading {
+    flex-shrink: 0;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.card-heading h3 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 16px;
+}
+
+.card-subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =========================================
+   8. TABLES
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+}
+
+.data-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 13px 12px;
+    background: #F3F6F9;
+    color: var(--primary);
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #E8EDF1;
+    color: var(--text);
+    vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+    background: #F8FAFC;
+}
+
+.table-id {
+    color: var(--muted) !important;
+    font-weight: 600;
+}
+
+.book-title-cell {
+    color: var(--primary) !important;
+    font-weight: 600;
+}
+
+.empty-state {
+    padding: 28px !important;
+    color: var(--muted) !important;
+    text-align: center;
+}
+
+/* =========================================
+   9. STATUS LABELS
+========================================= */
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-available {
+    background: #E4F4EA;
+    color: #198754;
+}
+
+.status-borrowed {
+    background: #FFF2D8;
+    color: #A66A00;
+}
+
+.status-reserved {
+    background: #EFE8FA;
+    color: #7453A6;
+}
+
+.status-unavailable {
+    background: #FCE8E8;
+    color: #B54747;
+}
+
+
+/* =========================================
+   10. BUTTONS AND ACTION LINKS
+========================================= */
+
+.btn {
+    display: inline-block;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-secondary {
+    background: #E8EEF3;
+    color: var(--primary);
+}
+
+.btn-secondary:hover {
+    background: #DCE6ED;
+}
+
+.btn-danger {
+    padding: 6px 10px;
+    background: #FCE8E8;
+    color: var(--danger);
+    border: 1px solid #A83232;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background: #F7DADA;
+}
+
+.action-link {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.action-link:hover {
+    text-decoration: underline;
+}
+
+/* Space between Edit and Delete */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    white-space: nowrap;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+
+/* =========================================
+   11. FORMS
+========================================= */
+
+.form-card {
+    max-width: 800px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #CDD8E1;
+    border-radius: 6px;
+    background: white;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(8, 60, 87, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.form-message {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.success-message {
+    background-color: #E5F5EC;
+    color: #176B3A;
+    border: 1px solid #B7E2C6;
+}
+
+.error-message {
+    background-color: #FCEAEA;
+    color: #A83232;
+    border: 1px solid #F0C2C2;
+}
+
+
+/* =========================================
+   12. AUTHENTICATION PAGES
+========================================= */
 
 .auth-container {
-    width: 400px;
-    max-width: 90%;
-    margin: 60px auto;
-    padding: 30px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 430px;
+    max-width: calc(100% - 32px);
+    margin: 65px auto;
+    padding: 34px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(8, 60, 87, 0.07);
 }
 
 .auth-container h2 {
+    margin: 0 0 10px;
+    color: var(--primary);
     text-align: center;
-    margin-bottom: 10px;
+    font-size: 23px;
 }
 
 .auth-container p {
+    margin: 0 0 22px;
+    color: var(--muted);
     text-align: center;
-    color: #555;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 .auth-container form {
@@ -28,32 +725,202 @@
 }
 
 .auth-container label {
-    font-weight: bold;
+    margin-top: 5px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .auth-container input {
+    width: 100%;
     padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    border: 1px solid #CDD8E1;
+    border-radius: 6px;
+    background: white;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.auth-container input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(8, 60, 87, 0.1);
 }
 
 .auth-container button {
+    margin-top: 12px;
     padding: 12px;
-    background: #2457a7;
-    color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
 }
 
 .auth-container button:hover {
-    background: #183e7a;
+    background: var(--primary-hover);
 }
 
-.success-message {
-    color: green !important;
+.auth-container a {
+    color: var(--primary);
+    font-weight: 600;
 }
 
-.error-message {
-    color: red !important;
+.auth-container a:hover {
+    text-decoration: underline;
 }
+
+.auth-container .success-message {
+    color: var(--success);
+}
+
+.auth-container .error-message {
+    color: var(--danger);
+}
+
+
+/* =========================================
+   13. RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-content {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    body {
+    overflow: auto;
+}
+
+.app-layout {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+}
+
+.main-content {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+}
+
+.page-content {
+    height: auto;
+    min-height: calc(100vh - var(--header-height));
+    overflow: visible;
+}
+
+.content-card {
+    min-height: 400px;
+}
+
+.table-wrapper {
+    max-height: 500px;
+}
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    /* Sidebar becomes part of normal page flow on mobile */
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    /* Header remains fixed on mobile */
+
+    .top-header {
+        left: 0;
+        right: 0;
+        padding: 15px 20px;
+    }
+
+    .page-content {
+        padding-top: calc(var(--header-height) + 25px);
+    }
+
+    .sidebar-brand {
+        padding-bottom: 17px;
+    }
+
+    .sidebar-section-label {
+        margin-top: 18px;
+    }
+
+    .sidebar-footer {
+        margin-top: 18px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-content {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .content-card {
+        padding: 16px;
+    }
+
+    .card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-user {
+        display: none;
+    }
+
+    .auth-container {
+        margin: 30px auto;
+        padding: 25px 20px;
+    }
+
+    .action-buttons {
+        gap: 14px;
+    }
+
+}
+
