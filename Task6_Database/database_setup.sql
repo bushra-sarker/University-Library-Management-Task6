@@ -212,7 +212,7 @@ VALUES
 (8, '2026-10-20', '2026-11-03', NULL, 1, 2);
 
 
---Fine
+-- Fine
 INSERT INTO Fine
 (Fine_ID, Borrowing_ID, Fine_Amount, Payment_Date,
  Payment_Status, Overdue_Days, Daily_Fine_Rate)
